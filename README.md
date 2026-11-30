@@ -1,6 +1,6 @@
 # Suroksha AI
 
-**Suroksha AI : "An AI-based digital support and referral pathway for women facing technology-facilitated gender-based violence (TFGBV) in Bangladesh.**
+**Suroksha AI : An AI-based digital support and referral pathway for women facing technology-facilitated gender-based violence (TFGBV) in Bangladesh.**
 
 In Bangladesh, only 4.6% of TFGBV survivors approach the police. Many fear stigma and family blame, share a phone with relatives, and cannot tell which helplines are real. Suroksha AI is a privacy-first prototype that helps a survivor get guidance, understand how urgent her situation is, and reach a verified responder, without leaving a trace on the device.
 
