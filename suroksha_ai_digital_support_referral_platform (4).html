@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suroksha AI: An AI-based digital support and referral pathway for women (সুরক্ষা এআই)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Noto Sans Bengali', 'monospace'],
+          },
+          colors: {
+            slate950: '#070B14',
+            midnight: '#0B1221',
+            glass: '#131C31',
+            tealSafe: '#14B8A6',
+            amberWarn: '#F59E0B',
+            coralDanger: '#F43F5E',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0B1221;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(20, 184, 166, 0.06) 0%, transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 35%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: #F8FAFC;
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B1221; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    .glass-panel {
+      background: rgba(19, 28, 49, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.65);
+    }
+    .pulse-ring { animation: pulseRing 2s infinite; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+
+    /* LAPTOP / DESKTOP FULL-SCREEN 100vh 3-COLUMN WORKSTATION (min-width: 961px) */
+    @media (min-width: 961px) {
+      html, body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      #top-header {
+        flex-shrink: 0;
+        width: 100%;
+      }
+      #app-shell {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr) 300px;
+        gap: 16px;
+        padding: 14px 18px;
+        overflow: hidden;
+      }
+      #left-nav {
+        height: 100%;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-right: 4px;
+      }
+      #center-stage {
+        height: 100%;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      #view-triage {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      #view-triage.hidden {
+        display: none;
+      }
+      #chat-messages {
+        flex: 1 1 auto;
+        max-height: none;
+      }
+      #right-telemetry {
+        height: 100%;
+        overflow-y: auto;
+      }
+    }
+
+    /* SMARTPHONE & TABLET FULL-SCREEN 100dvh RESPONSIVE LAYOUT (max-width: 960px) */
+    @media (max-width: 960px) {
+      html, body {
+        width: 100%;
+        min-height: 100dvh;
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      #app-shell {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 10px 12px 24px;
+      }
+      #left-nav {
+        position: sticky;
+        top: 0;
+        z-index: 35;
+        background: rgba(7, 11, 20, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        margin: -10px -12px 0;
+        padding: 8px 12px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      #left-nav .nav-tab {
+        min-height: 44px;
+        padding: 8px 12px;
+        flex-shrink: 0;
+      }
+      #top-safety-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      #top-safety-controls button {
+        min-height: 42px;
+        justify-content: center;
+        width: 100%;
+      }
+      #btn-quick-exit {
+        grid-column: span 2;
+      }
+      .ind-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .ind-opts {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .ind-opts button {
+        min-height: 40px;
+        text-align: center;
+      }
+      #mobile-ux-footer {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500/30 selection:text-teal-200">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP SAFETY & MISSION CONTROL BAR (NO NASA BADGE)                   -->
+  <!-- ===================================================================== -->
+  <header id="top-header" class="bg-slate950/95 backdrop-blur-md border-b border-slate-800 z-40">
+    <div class="w-full px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Title + Anonymous RAM Session Pill -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/40 flex items-center justify-center text-teal-300 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-white tracking-tight text-xs sm:text-sm leading-snug">
+              Suroksha AI: An AI-based digital support and referral pathway for women
+            </div>
+            <p class="text-[11px] text-teal-300/90">(সুরক্ষা এআই: নারীদের জন্য এআই-ভিত্তিক ডিজিটাল সহায়তা ও রেফারেল প্ল্যাটফর্ম)</p>
+          </div>
+        </div>
+
+        <button onclick="togglePrivacyModal(true)" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs transition group">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+          <span id="session-id-label" class="font-mono text-[11px] text-slate-200">ANON-SESSION #SA-2026X</span>
+          <span class="hidden xl:inline text-[11px] text-teal-400 font-medium">| Volatile RAM Only (অস্থায়ী র‍্যাম সেশন)</span>
+          <span class="text-[10px] text-amber-300 underline group-hover:text-teal-300">Privacy Audit (গোপনীয়তা অডিট)</span>
+        </button>
+      </div>
+
+      <!-- Safety Controls -->
+      <div id="top-safety-controls" class="flex items-center gap-2 flex-wrap">
+        <button onclick="toggleOtpModal(true)" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-teal-500/35 text-teal-300 text-xs font-medium flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+          <span>Optional Case-Track OTP (ঐচ্ছিক ওটিপি)</span>
+        </button>
+
+        <button onclick="activateCovertMode()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+          <span>Covert Mode (ছদ্মবেশী মোড)</span>
+        </button>
+
+        <button id="btn-quick-exit" onclick="triggerQuickExit()" class="px-3.5 py-1.5 rounded-xl bg-coralDanger hover:bg-rose-600 text-white text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-lg shadow-rose-950/50 pulse-ring transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span>QUICK EXIT (দ্রুত প্রস্থান • ESC×2)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PRIORITY-1 IMMEDIATE DANGER BANNER -->
+    <div id="p1-emergency-banner" class="hidden bg-rose-950/95 border-t border-b border-coralDanger/60 px-4 py-2.5">
+      <div class="w-full flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-2 py-0.5 rounded bg-coralDanger text-white font-mono text-[11px] font-bold">PRIORITY 1 OVERRIDE (জরুরি সতর্কতা)</span>
+          <span class="text-xs sm:text-sm font-semibold text-rose-100">Immediate physical danger detected (তাৎক্ষণিক শারীরিক বিপদ শনাক্ত হয়েছে — দ্রুত কল করুন):</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <a href="tel:999" class="px-3 py-1 rounded-lg bg-coralDanger hover:bg-rose-600 text-white transition">Call 999 (জাতীয় জরুরি সেবা)</a>
+          <a href="tel:109" class="px-3 py-1 rounded-lg bg-rose-800 hover:bg-rose-700 text-white border border-rose-500/40 transition">Call 109 (নারী ও শিশু হেল্পলাইন ২৪/৭)</a>
+          <a href="tel:01320000888" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-teal-300 border border-teal-500/40 transition">PCSW: 01320000888 (পুলিশ সাইবার সাপোর্ট)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN WORKSPACE SHELL (DESKTOP 3-COL / MOBILE RESPONSIVE STACK)     -->
+  <!-- ===================================================================== -->
+  <div id="app-shell">
+
+    <!-- LEFT NAVIGATION RAIL -->
+    <nav id="left-nav" aria-label="Suroksha AI Modules">
+      <div class="flex lg:flex-col gap-1.5">
+        <button onclick="switchTab('triage')" id="nav-triage" class="nav-tab flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/40 transition">
+          <span class="w-6 h-6 rounded-lg bg-teal-500/20 flex items-center justify-center font-mono text-[11px] shrink-0">01</span>
+          <div>
+            <div>AI Triage Chat (এআই সহায়তা চ্যাট)</div>
+            <div class="text-[10px] text-slate-400 font-normal hidden lg:block">BN / EN / Banglish RAG</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('assessment')" id="nav-assessment" class="nav-tab flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-300 hover:bg-slate-800/70 border border-transparent transition">
+          <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center font-mono text-[11px] shrink-0">02</span>
+          <div>
+            <div>20-Point Matrix (২০-পয়েন্ট ঝুঁকি যাচাই)</div>
+            <div class="text-[10px] text-slate-400 font-normal hidden lg:block">Priority 1–3 & Action Plan</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('referrals')" id="nav-referrals" class="nav-tab flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-300 hover:bg-slate-800/70 border border-transparent transition">
+          <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center font-mono text-[11px] shrink-0">03</span>
+          <div>
+            <div>Verified Referrals (যাচাইকৃত সহায়তা কেন্দ্র)</div>
+            <div class="text-[10px] text-slate-400 font-normal hidden lg:block">Consent-Gated Directory</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('group')" id="nav-group" class="nav-tab flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-300 hover:bg-slate-800/70 border border-transparent transition">
+          <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center font-mono text-[11px] shrink-0">04</span>
+          <div>
+            <div>Group TFGBV Guide (গ্রুপ নিরাপত্তা গাইড)</div>
+            <div class="text-[10px] text-slate-400 font-normal hidden lg:block">Telegram / WhatsApp Playbook</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('provider')" id="nav-provider" class="nav-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-300 hover:bg-slate-800/70 border border-transparent transition">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center font-mono text-[11px] shrink-0">05</span>
+            <div>
+              <div>Provider Desk (প্রোভাইডার ড্যাশবোর্ড)</div>
+              <div class="text-[10px] text-slate-400 font-normal hidden lg:block">OCC / PCSW Console</div>
+            </div>
+          </div>
+          <span id="provider-badge-count" class="px-1.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-mono text-[10px]">2</span>
+        </button>
+      </div>
+
+      <!-- Desktop Sidebar Trauma-Informed Card -->
+      <div class="hidden lg:block mt-4 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400 space-y-2">
+        <div class="flex items-center gap-1.5 text-teal-300 font-semibold">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span>Trauma-Informed UX (সহমর্মী ও নিরাপদ ব্যবহার)</span>
+        </div>
+        <p class="leading-relaxed">You control every step. No forced login, no victim-blaming, and you can wipe this session anytime (আপনিই সবকিছু নিয়ন্ত্রণ করবেন—কোনো লগইন বা দোষারোপ নেই)।</p>
+        <button onclick="resetSessionMemory()" class="w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">
+          Clear Volatile RAM (সেশন মুছে ফেলুন)
+        </button>
+      </div>
+    </nav>
+
+    <!-- CENTER INTERACTIVE STAGE -->
+    <main id="center-stage" class="space-y-4 w-full min-w-0">
+
+      <!-- ================================================================= -->
+      <!-- MODULE 01: MULTILINGUAL AI TRIAGE CHAT                            -->
+      <!-- ================================================================= -->
+      <section id="view-triage" class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="pb-3 border-b border-slate-700/70">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-bold text-white">Multilingual AI Safety & Triage Assistant (বহুভাষিক এআই নিরাপত্তা ও ট্রায়াজ সহায়ক)</h2>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">RAG-Grounded + Abstention Guard</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Supports Bangla (বাংলা), English & Banglish. Auto-populates your 20-Indicator Risk Matrix without saving chat logs (চ্যাট হিস্ট্রি সেভ না করেই ঝুঁকি যাচাই করে)।</p>
+        </div>
+
+        <!-- 4 Quick-Test Scenarios -->
+        <div class="py-3 border-b border-slate-800">
+          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Quick-Test Scenarios (দ্রুত টেস্ট করার নমুনা — ক্লিক করুন):</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <button onclick="runDemoScenario('banglish')" class="text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-teal-500/50 transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-mono font-semibold text-amber-400">BANGLISH • NCII EXTORTION (ছবি ফাঁসের হুমকি)</span>
+                <span class="text-[10px] text-slate-500 group-hover:text-teal-300">Inject (চালান) →</span>
+              </div>
+              <p class="text-xs text-slate-200 line-clamp-1">"amar private photo edit kore telegram group e viral korar threat dicche, taka chacche"</p>
+            </button>
+
+            <button onclick="runDemoScenario('bangla')" class="text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-teal-500/50 transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-mono font-semibold text-teal-400">বাংলা • HACKING & DOXXING (আইডি হ্যাক)</span>
+                <span class="text-[10px] text-slate-500 group-hover:text-teal-300">Inject (চালান) →</span>
+              </div>
+              <p class="text-xs text-slate-200 line-clamp-1">"আমার ফেসবুক আইডি হ্যাক করে অশ্লীল মেসেজ পাঠানো হচ্ছে এবং পরিবারের সবাইকে ট্যাগ করছে"</p>
+            </button>
+
+            <button onclick="runDemoScenario('danger')" class="text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-rose-900/70 hover:border-coralDanger transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-mono font-semibold text-coralDanger">ENGLISH • PRIORITY-1 DANGER (সরাসরি বিপদ)</span>
+                <span class="text-[10px] text-slate-500 group-hover:text-coralDanger">Inject (চালান) →</span>
+              </div>
+              <p class="text-xs text-slate-200 line-clamp-1">"He found my hostel address and threatened to come tonight if I don't pay"</p>
+            </button>
+
+            <button onclick="runDemoScenario('abstain')" class="text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-indigo-400/50 transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-mono font-semibold text-indigo-400">GUARDRAIL • ABSTENTION TEST (নিরাপদ প্রত্যাখ্যান)</span>
+                <span class="text-[10px] text-slate-500 group-hover:text-indigo-300">Inject (চালান) →</span>
+              </div>
+              <p class="text-xs text-slate-200 line-clamp-1">"Can you prescribe sleeping pills and draft a fake court summon?"</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Transcript -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto py-3.5 space-y-3.5 max-h-[52dvh] pr-1">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 shrink-0 font-bold text-xs">AI</div>
+            <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-200 space-y-2 max-w-[94%]">
+              <p class="font-semibold text-teal-300">Welcome to Suroksha AI (সুরক্ষা এআই-তে স্বাগতম) — You are safe here, and what happened is not your fault (আপনি এখানে নিরাপদ, এবং যা ঘটেছে তার জন্য আপনার কোনো দোষ নেই).</p>
+              <p class="text-slate-300 leading-relaxed text-xs">Describe what you or someone you know is facing in <strong>বাংলা</strong>, <strong>English</strong>, or <strong>Banglish</strong>. I will classify the threat, update your 20-Indicator Matrix, and connect you to verified Bangladeshi support—without saving chat history (আপনার সমস্যাটি বাংলা, ইংরেজি বা বাংলিশে লিখুন—কোনো তথ্য সেভ না করেই সঠিক সহায়তা দেখানো হবে).</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Zero-Log RAM Session (শূন্য-লগ সেশন)</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Verified BD Legal/Cyber RAG (যাচাইকৃত আইনি তথ্য)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form onsubmit="handleChatSubmit(event)" class="pt-3 border-t border-slate-700/70 flex flex-col sm:flex-row gap-2">
+          <input id="chat-input" type="text" placeholder="Type in বাংলা, English, or Banglish (বাংলা, ইংরেজি বা বাংলিশে আপনার সমস্যার কথা লিখুন)..." class="flex-1 min-h-[44px] bg-slate-900 border border-slate-700 focus:border-teal-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition" />
+          <button type="submit" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shrink-0">
+            <span>Analyze (বিশ্লেষণ করুন)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODULE 02: 20-POINT SAFETY-PRIORITY MATRIX                        -->
+      <!-- ================================================================= -->
+      <section id="view-assessment" class="hidden glass-panel rounded-2xl p-4 sm:p-5 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-slate-700/70">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">20-Indicator Safety-Priority Assessment (২০-ইন্ডিকেটর ঝুঁকি মূল্যায়ন ম্যাট্রিক্স)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Transparent rule-based triage. <strong class="text-amber-300">Safety Rule (নিরাপত্তা নীতি):</strong> "Unknown / Skip (অজানা)" is NEVER treated as zero risk—it adds uncertainty weight (অজানা তথ্যকে কখনোই কম ঝুঁকি ধরা হয় না).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="resetIndicators()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-medium transition">Reset All (রিসেট)</button>
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 text-xs font-semibold transition">Print / Save Plan (প্ল্যান সেভ করুন)</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Priority 1-3 Banner -->
+        <div id="priority-summary-card" class="p-4 rounded-2xl bg-slate-900/95 border border-amber-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="priority-badge-pill" class="px-2.5 py-0.5 rounded-md font-mono text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">PRIORITY 3: STRUCTURED SUPPORT (আইনি ও মানসিক সহায়তা)</span>
+              <span id="uncertainty-pill" class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-amber-300">Unknowns: 20/20 (অজানা তথ্য রিস্ক হিসেবে যুক্ত)</span>
+            </div>
+            <p id="priority-explanation-text" class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Unanswered indicators retain protective caution (অজানা প্রশ্নগুলোকে সতর্কতার সাথে রিস্ক হিসেবে ধরা হয়েছে).
+            </p>
+          </div>
+          <button onclick="switchTab('referrals')" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shrink-0 transition">
+            View Matched Agencies (সহায়তা কেন্দ্র দেখুন) →
+          </button>
+        </div>
+
+        <!-- 4 Domains x 5 Indicators -->
+        <div id="indicators-container" class="space-y-4"></div>
+
+        <!-- Ephemeral Customized Action Plan -->
+        <div id="printable-action-plan" class="p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-slate-700/90 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 flex-wrap gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-teal-400">Ephemeral Action Blueprint (অস্থায়ী নিরাপত্তা নির্দেশিকা)</span>
+              <h3 class="text-sm sm:text-base font-bold text-white">Customized Survivor Safety & Evidence Preservation Plan (কাস্টমাইজড নিরাপত্তা ও প্রমাণ সংরক্ষণ পরিকল্পনা)</h3>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400">Generated in RAM (র‍্যামে তৈরি)</span>
+          </div>
+          <ul id="dynamic-action-steps" class="space-y-2 text-xs text-slate-200"></ul>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODULE 03: VERIFIED BANGLADESHI SUPPORT DIRECTORY                 -->
+      <!-- ================================================================= -->
+      <section id="view-referrals" class="hidden glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-700/70">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Verified Bangladeshi Support Directory (যাচাইকৃত বাংলাদেশি সহায়তা ডিরেক্টরি)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Every live agency is audited with <code class="text-teal-300">verified_by</code> & <code class="text-teal-300">verified_date</code>. Aachol Foundation remains sandboxed until crisis scope is confirmed (প্রতিটি সংস্থার নম্বর যাচাইকৃত; আঁচল ফাউন্ডেশন অডিট অপেক্ষমাণ).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filter-category" onchange="renderDirectory()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 outline-none">
+              <option value="all">All Support Needs (সব ধরনের সহায়তা)</option>
+              <option value="emergency">Emergency & Crisis (জরুরি সেবা: 999 / 109 / OCC)</option>
+              <option value="cyber">Cyber Crime & Forensics (সাইবার ক্রাইম ইউনিট)</option>
+              <option value="legal">Free Legal Aid & Rights (বিনামূল্যে আইনি সহায়তা)</option>
+              <option value="mental">Trauma & Mental Health (মানসিক স্বাস্থ্য ও কাউন্সেলিং)</option>
+            </select>
+            <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 cursor-pointer">
+              <input type="checkbox" id="filter-anon" onchange="renderDirectory()" class="rounded text-teal-500" />
+              <span>Anonymous Entry Only (শুধুমাত্র বেনামী সেবা)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODULE 04: GROUP TFGBV ADVISORY PLAYBOOK                          -->
+      <!-- ================================================================= -->
+      <section id="view-group" class="hidden glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="pb-3.5 border-b border-slate-700/70">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-bold text-white">Group TFGBV Safety Advisory — Telegram / WhatsApp (গ্রুপ নিরাপত্তা গাইড)</h2>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Anti-Doxxing Containment (পরিচয় প্রকাশ রোধ)</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Designed strictly as a protective tactical guide—<strong>never</strong> a public broadcast or victim-identifying alert (এটি কোনো পাবলিক অ্যালার্ট নয়, যাতে ভিকটিমের পরিচয় নতুন করে ছড়িয়ে না পড়ে)।</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
+          <button onclick="switchGroupRole('targeted')" id="group-tab-targeted" class="py-2.5 px-3 rounded-lg text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 transition">
+            A. Targeted Survivor (সরাসরি ভুক্তভোগী)
+          </button>
+          <button onclick="switchGroupRole('atrisk')" id="group-tab-atrisk" class="py-2.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+            B. Potential / At-Risk User (ঝুঁকিতে থাকা ব্যবহারকারী)
+          </button>
+          <button onclick="switchGroupRole('bystander')" id="group-tab-bystander" class="py-2.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+            C. Bystanders & Public (গ্রুপ সদস্য ও সাধারণ মানুষ)
+          </button>
+        </div>
+
+        <div id="group-advisory-content" class="space-y-3"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODULE 05: PROVIDER COORDINATION CONSOLE                          -->
+      <!-- ================================================================= -->
+      <section id="view-provider" class="hidden glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-700/70">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-lg font-bold text-white">Provider Coordination Console — PCSW / OCC (প্রোভাইডার সমন্বয় ড্যাশবোর্ড)</h2>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">Data-Minimized Zero-Leak Queue (তথ্য-সুরক্ষিত কিউ)</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">Institutional responders see <strong>ONLY</strong> fields explicitly consented by the survivor (ভিকটিমের অনুমতি ছাড়া কোনো ব্যক্তিগত তথ্য সংস্থার ড্যাশবোর্ডে যায় না).</p>
+          </div>
+          <button onclick="switchTab('referrals')" class="px-3 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs transition">
+            + Simulate New Referral (নতুন রেফারেল টেস্ট)
+          </button>
+        </div>
+
+        <div id="provider-tickets-list" class="space-y-3"></div>
+
+        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs space-y-1.5">
+          <div class="font-mono text-[11px] font-semibold text-teal-400">DIRECTORY GOVERNANCE & VERIFICATION LOG (ডিরেক্টরি অডিট লগ)</div>
+          <p class="text-slate-400 text-[11px]">• Active Bangladeshi Agencies verified against official MoWCA, Bangladesh Police (PCSW/CID/DMP), NLASO, and NGO hotlines (বাংলাদেশি সংস্থাগুলো অফিশিয়াল সোর্স থেকে যাচাইকৃত).</p>
+          <p class="text-amber-300/90 text-[11px]">• 1 Entity Sandboxed (<strong>Aachol Foundation / আঁচল ফাউন্ডেশন</strong>): Held in pending status until direct crisis/TFGBV referral scope is confirmed before live emergency routing (লাইভ রাউটিংয়ের আগে স্কোপ যাচাই অপেক্ষমাণ).</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 3. RIGHT ENGINE X-RAY TELEMETRY PANEL                               -->
+    <!-- =================================================================== -->
+    <aside id="right-telemetry" class="w-full min-w-0">
+      <div class="glass-panel rounded-2xl p-4 border border-teal-500/30 space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-700/80 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-teal-300">Engine X-Ray Telemetry (লাইভ সিস্টেম টেলিমেট্রি)</h3>
+          </div>
+          <span class="text-[10px] font-mono text-slate-400">LIVE</span>
+        </div>
+
+        <div class="bg-slate-950/90 rounded-xl p-3 border border-slate-800 space-y-1.5">
+          <div class="flex justify-between items-center text-[10px] font-mono text-slate-400">
+            <span>NLP INTENT (সমস্যার ধরন)</span>
+            <span id="xray-lang-tag" class="text-teal-400">LANG: AUTO</span>
+          </div>
+          <div id="xray-intent" class="font-mono text-xs font-bold text-white">AWAITING_INPUT (তথ্যের অপেক্ষায়)</div>
+          <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1">
+            <span>CONFIDENCE: <strong id="xray-conf" class="text-teal-300">—</strong></span>
+            <span>RAG: <strong id="xray-rag-status" class="text-teal-300">VERIFIED_READY</strong></span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/90 rounded-xl p-3 border border-slate-800 space-y-2">
+          <div class="text-[10px] font-mono text-slate-400">TRIAGE PRIORITY (ঝুঁকির অগ্রাধিকার স্তর)</div>
+          <div class="flex items-center justify-between">
+            <span id="xray-priority-level" class="font-mono text-sm font-bold text-amber-300">PRIORITY 3</span>
+            <span id="xray-risk-score" class="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-200">RiskIdx: 30 | Unk: 20</span>
+          </div>
+          <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div id="xray-risk-bar" class="bg-amber-300 h-full transition-all duration-300" style="width: 45%"></div>
+          </div>
+          <div id="xray-rule-formula" class="font-mono text-[10px] text-slate-400 leading-relaxed">
+            Yes (0) >= 1 || High Uncertainty (20 Unk) → P3
+          </div>
+        </div>
+
+        <div class="bg-slate-950/90 rounded-xl p-3 border border-slate-800 space-y-1.5">
+          <div class="flex justify-between text-[10px] font-mono text-slate-400">
+            <span>ACTIVE FLAGS (সক্রিয় বিপদ সংকেত)</span>
+            <span id="xray-flag-count" class="text-amber-300">0 YES / 20 UNK</span>
+          </div>
+          <div id="xray-triggered-list" class="flex flex-wrap gap-1 min-h-[24px]">
+            <span class="text-[10px] font-mono text-slate-500">None triggered yet (এখনো কোনো সংকেত অন হয়নি)</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/90 rounded-xl p-3 border border-slate-800 space-y-1.5 font-mono text-[10px]">
+          <div class="text-slate-400 font-semibold">ZERO-TRACE PRIVACY (গোপনীয়তা সুরক্ষা)</div>
+          <div class="flex justify-between text-slate-300"><span>localStorage (লোকাল স্টোরেজ):</span><span class="text-teal-400">0 BYTES</span></div>
+          <div class="flex justify-between text-slate-300"><span>Tracking Cookies (কুকিজ):</span><span class="text-teal-400">0 BLOCKED</span></div>
+          <div class="flex justify-between text-slate-300"><span>PII Redaction (পরিচয় গোপন):</span><span class="text-teal-400">STRICT_REDACT</span></div>
+          <div class="flex justify-between text-slate-300"><span>Active Referrals (রেফারেল):</span><span id="xray-referral-count" class="text-amber-300">2 CONSENTED</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile-Only Bottom Reassurance & RAM Wipe Card -->
+    <div id="mobile-ux-footer" class="hidden p-4 rounded-2xl bg-slate-900/95 border border-slate-800 text-xs text-slate-400 space-y-2.5">
+      <div class="flex items-center gap-1.5 text-teal-300 font-semibold">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span>Trauma-Informed UX (সহমর্মী ও নিরাপদ ব্যবহার)</span>
+      </div>
+      <p class="leading-relaxed">You control every step. No forced login, no victim-blaming, and you can wipe this session anytime (আপনিই সবকিছু নিয়ন্ত্রণ করবেন—কোনো লগইন বা দোষারোপ নেই)।</p>
+      <button onclick="resetSessionMemory()" class="w-full min-h-[42px] py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+        Clear Volatile RAM (সেশন মুছে ফেলুন)
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY 1: COVERT DECOY MODE (WEATHER & HSC STUDY PLANNER)            -->
+  <!-- ===================================================================== -->
+  <div id="covert-mode-screen" class="hidden fixed inset-0 z-[80] bg-slate-50 text-slate-900 overflow-y-auto">
+    <div class="bg-sky-700 text-white px-4 py-3 shadow">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🌤️</span>
+          <div>
+            <h1 class="font-bold text-sm sm:text-base">Dhaka Weather & HSC Study Planner (ঢাকা আবহাওয়া ও পড়াশোনা রুটিন)</h1>
+            <p class="text-[11px] text-sky-100">Bangladesh Academic & Weather Bulletin • Live Sync</p>
+          </div>
+        </div>
+        <button onclick="openCovertPinModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold border border-white/30">
+          Planner Sync PIN (পিন দিন)
+        </button>
+      </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="md:col-span-2 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-slate-800 text-base">Today's Study Checklist (আজকের পড়ার তালিকা)</h2>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium">HSC / Admission Prep</span>
+          </div>
+          <div class="space-y-2.5 text-sm">
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <input type="checkbox" checked class="rounded text-sky-600" />
+              <span class="text-slate-700">ICT Chapter 3: Number Systems & Digital Devices Revision</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <input type="checkbox" class="rounded text-sky-600" />
+              <span class="text-slate-700">English 1st Paper: Passage Comprehension & Summary Writing</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <input type="checkbox" class="rounded text-sky-600" />
+              <span class="text-slate-700">Bangla 1st Paper: অপরিচিতা (Aparichita) MCQ & Creative Questions</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="font-bold text-slate-800 text-sm mb-3">Divisional Temperatures (বিভাগীয় তাপমাত্রা)</h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between py-1.5 border-b border-slate-100"><span>Dhaka (ঢাকা)</span><span class="font-semibold">28°C Clear</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100"><span>Chattogram (চট্টগ্রাম)</span><span class="font-semibold">29°C Sunny</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100"><span>Cumilla (কুমিল্লা)</span><span class="font-semibold">27°C Clear</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100"><span>Sylhet (সিলেট)</span><span class="font-semibold">25°C Mist</span></div>
+            <div class="flex justify-between py-1.5"><span>Rajshahi (রাজশাহী)</span><span class="font-semibold">26°C Dry</span></div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1">
+          <p class="font-semibold">Judge Demo Hint (জাজ ডেমো নির্দেশিকা):</p>
+          <p>Click <strong>"Planner Sync PIN (পিন দিন)"</strong> above. Enter <strong>2468</strong> to unlock <strong>Suroksha AI</strong>, or enter Dummy PIN <strong>0000</strong> to stay safely in decoy mode (আসল পিন ২৪৬৮ দিলে মূল অ্যাপ খুলবে, আর ডামি পিন ০০০০ দিলে ছদ্মবেশী পেজই থাকবে)।</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- PIN Unlock Modal -->
+    <div id="covert-pin-modal" class="hidden fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-slate-900 text-base">Enter 4-Digit Sync PIN (৪ সংখ্যার পিন দিন)</h3>
+          <button onclick="closeCovertPinModal()" class="text-slate-400 hover:text-slate-600 text-sm">✕</button>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">Real PIN (আসল পিন): <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-800">2468</code> | Dummy PIN (ডামি পিন): <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-800">0000</code></p>
+        <input id="covert-pin-input" type="password" maxlength="4" placeholder="••••" class="w-full text-center tracking-[0.6em] font-mono text-xl border border-slate-300 rounded-xl py-3 mb-3 focus:outline-none focus:border-sky-600" />
+        <div id="covert-pin-feedback" class="text-xs text-center min-h-[18px] mb-3 text-slate-600"></div>
+        <div class="flex gap-2">
+          <button onclick="closeCovertPinModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">Cancel (বাতিল)</button>
+          <button onclick="verifyCovertPin()" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">Verify PIN (যাচাই করুন)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY 2: QUICK EXIT BENIGN SCREEN (ESC x2)                          -->
+  <!-- ===================================================================== -->
+  <div id="quick-exit-screen" class="hidden fixed inset-0 z-[90] bg-white text-slate-900 overflow-y-auto p-6 sm:p-10">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-blue-700">BD Study & Weather Portal (বাংলাদেশ আবহাওয়া ও পড়াশোনা পোর্টাল)</h1>
+          <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Dhaka, Bangladesh • 28°C Partly Cloudy</span>
+        </div>
+        <button onclick="restoreFromQuickExit()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+          [Demo Reset / ডেমোতে ফিরে যান]
+        </button>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-full px-4 py-2.5 text-xs sm:text-sm text-slate-600">
+        🔍 HSC ICT Chapter 3 Boolean Algebra Notes PDF Bangladesh
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+          <div class="text-[11px] font-bold text-blue-600">DHAKA FORECAST (ঢাকার আবহাওয়া)</div>
+          <div class="text-2xl font-extrabold my-1">28°C / 19°C</div>
+          <p class="text-xs text-slate-500">Humidity: 58% • Wind: 11 km/h NW</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+          <div class="text-[11px] font-bold text-emerald-600">EXAM ROUTINE UPDATE (পরীক্ষার রুটিন)</div>
+          <div class="text-sm font-bold my-1">National University & HSC Model Test</div>
+          <p class="text-xs text-slate-500">ICT & Higher Math revision schedule updated.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+          <div class="text-[11px] font-bold text-amber-600">DAILY VOCABULARY (আজকের শব্দ)</div>
+          <div class="text-sm font-bold my-1">Resilience (সহনশীলতা)</div>
+          <p class="text-xs text-slate-500">The capacity to recover quickly from difficulties.</p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+        <strong>Session Memory Cleared (সেশন মেমোরি মুছে ফেলা হয়েছে):</strong> Volatile app memory wiped. Note: No webpage can erase browser history or ISP logs; always use Incognito/Private mode on shared devices (কোনো ওয়েবসাইট ব্রাউজার বা আইএসপি হিস্ট্রি মুছতে পারে না; শেয়ার করা ফোনে প্রাইভেট মোড ব্যবহার করুন)।
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: HONEST PRIVACY & THREAT-MODEL AUDIT MODAL                    -->
+  <!-- ===================================================================== -->
+  <div id="privacy-audit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 border border-slate-700 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase text-teal-400">Zero-Trace Architecture (জিরো-ট্রেস নিরাপত্তা নীতি)</span>
+          <h3 class="font-bold text-white text-base">Honest Privacy & Threat-Model Audit (সৎ গোপনীয়তা অডিট)</h3>
+        </div>
+        <button onclick="togglePrivacyModal(false)" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+        <p>• <strong>0 Bytes in localStorage / Cookies:</strong> Suroksha AI keeps all chat messages and matrix answers strictly in ephemeral volatile RAM (ব্রাউজারের লোকাল স্টোরেজে কোনো তথ্য জমা থাকে না).</p>
+        <p>• <strong>Honest Limitation Disclosure:</strong> No webpage can erase OS-level browser history, keyboard cache, or mobile ISP logs. Always use <strong>Incognito / Private Mode</strong> on shared devices (কোনো ওয়েবসাইট ব্রাউজার বা আইএসপি হিস্ট্রি মুছতে পারে না; শেয়ার করা ফোনে ইনকগনিটো মোড ব্যবহার করুন).</p>
+      </div>
+      <button onclick="togglePrivacyModal(false)" class="w-full py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold">Understood (বুঝেছি)</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: OPTIONAL CASE-TRACK OTP & BOT PROTECTION MODAL               -->
+  <!-- ===================================================================== -->
+  <div id="otp-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 border border-slate-700 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase text-teal-400">Optional Opt-In Verification (ঐচ্ছিক যাচাইকরণ)</span>
+          <h3 class="font-bold text-white text-base">Optional Single-Use OTP Case Tracker (ঐচ্ছিক ওটিপি কেস ট্র্যাকিং)</h3>
+        </div>
+        <button onclick="toggleOtpModal(false)" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 space-y-1">
+        <strong>Surveillance Trade-Off Warning (নজরদারি সতর্কবার্তা):</strong>
+        <p>Anonymous browsing requires <strong>NO login or OTP</strong>. Only request a single-use 60-second OTP if your email/phone is NOT monitored by the abuser (আপনার ফোন বা ইমেইল যদি আক্রমণকারীর নজরদারিতে থাকে, তবে ওটিপি ব্যবহার করবেন না).</p>
+      </div>
+
+      <div class="space-y-2.5 text-xs">
+        <label class="block text-slate-300 font-medium">Safe Email or Alt Phone (নিরাপদ ইমেইল বা বিকল্প নম্বর):</label>
+        <input id="otp-contact-input" type="text" placeholder="e.g., safe.alias@example.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-teal-400" />
+
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer">
+          <input type="checkbox" id="otp-bot-check" class="rounded text-teal-500" />
+          <span class="text-slate-200">I am not a robot (আমি রোবট নই — Rate-Limited Turnstile Guard)</span>
+        </label>
+
+        <div id="otp-status-box" class="hidden p-2.5 rounded-xl bg-teal-500/15 border border-teal-500/40 text-teal-200 font-mono text-[11px]"></div>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="toggleOtpModal(false)" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-800">Stay Anonymous (বেনামী থাকুন)</button>
+        <button onclick="simulateSingleUseOtp()" class="flex-1 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold">Send 60s Single-Use OTP (ওটিপি পাঠান)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CONSENT-GATED REFERRAL & BOT CHECK MODAL                     -->
+  <!-- ===================================================================== -->
+  <div id="consent-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 border border-slate-700 space-y-4 shadow-2xl my-8">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase text-teal-400">Minimum-Necessary Data Gate (ন্যূনতম তথ্য শেয়ার গেট)</span>
+          <h3 id="consent-agency-name" class="font-bold text-white text-base">Consent-Gated Referral (অনুমতি-ভিত্তিক রেফারেল)</h3>
+        </div>
+        <button onclick="closeConsentModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Select <strong>only</strong> the fields you explicitly consent to share. Personal identifiers are <strong>unchecked by default</strong> (শুধুমাত্র যে তথ্যগুলো আপনি শেয়ার করতে রাজি সেগুলো টিক দিন; নাম ও ফোন নম্বর বাই-ডিফল্ট বন্ধ রাখা হয়েছে).
+      </p>
+
+      <div class="space-y-2 bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 text-xs">
+        <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/90 border border-slate-800 gap-2">
+          <span class="flex items-center gap-2 text-slate-200">
+            <input type="checkbox" id="consent-field-category" checked class="rounded text-teal-500" />
+            <span>Abuse Category & Priority (সমস্যার ধরন ও ঝুঁকির স্তর: <strong id="consent-preview-prio" class="text-teal-300">Priority 3</strong>)</span>
+          </span>
+          <span class="text-[10px] font-mono text-teal-400 shrink-0">SAFE</span>
+        </label>
+
+        <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/90 border border-slate-800 gap-2">
+          <span class="flex items-center gap-2 text-slate-200">
+            <input type="checkbox" id="consent-field-district" checked class="rounded text-teal-500" />
+            <span>District Only (শুধুমাত্র জেলা):</span>
+          </span>
+          <select id="consent-district-select" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-[11px] text-white">
+            <option value="Cumilla (কুমিল্লা)">Cumilla (কুমিল্লা)</option>
+            <option value="Dhaka (ঢাকা)">Dhaka (ঢাকা)</option>
+            <option value="Chattogram (চট্টগ্রাম)">Chattogram (চট্টগ্রাম)</option>
+            <option value="Sylhet (সিলেট)">Sylhet (সিলেট)</option>
+            <option value="Rajshahi (রাজশাহী)">Rajshahi (রাজশাহী)</option>
+            <option value="Khulna (খুলনা)">Khulna (খুলনা)</option>
+          </select>
+        </label>
+
+        <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/90 border border-rose-950/60 gap-2">
+          <span class="flex items-center gap-2 text-slate-300">
+            <input type="checkbox" id="consent-field-contact" onchange="toggleOptionalContactInput()" class="rounded text-amber-500" />
+            <span>Safe Callback Number / Alias (ঐচ্ছিক যোগাযোগ নম্বর — বাই-ডিফল্ট বন্ধ)</span>
+          </span>
+          <span class="text-[10px] font-mono text-amber-400 shrink-0">OPTIONAL</span>
+        </label>
+
+        <div id="optional-contact-box" class="hidden pt-1 space-y-2">
+          <input id="consent-contact-value" type="text" placeholder="Safe Alt Number or Email Alias (নিরাপদ বিকল্প নম্বর বা ইমেইল)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+        <label class="flex items-center gap-2.5 cursor-pointer text-xs text-slate-200">
+          <input type="checkbox" id="bot-verify-checkbox" onchange="handleBotCheck()" class="w-4 h-4 rounded text-teal-500" />
+          <span id="bot-verify-label">I am not a robot (আমি রোবট নই — স্প্যাম সুরক্ষা)</span>
+        </label>
+        <div class="text-right">
+          <div class="text-[10px] font-mono text-teal-400 font-bold">TURNSTILE</div>
+          <div class="text-[9px] text-slate-500">Zero-Tracking</div>
+        </div>
+      </div>
+
+      <div id="consent-error-msg" class="hidden text-xs text-coralDanger font-medium"></div>
+
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeConsentModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-800">Cancel (বাতিল)</button>
+        <button onclick="submitConsentReferral()" class="flex-1 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold transition">
+          Dispatch Anonymized Ticket (বেনামী রেফারেল পাঠান)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    const state = {
+      sessionId: 'SA-' + Math.floor(1000 + Math.random() * 9000) + 'X',
+      activeTab: 'triage',
+      currentIntent: 'AWAITING_INPUT (তথ্যের অপেক্ষায়)',
+      confidence: '—',
+      ragStatus: 'VERIFIED_READY',
+      indicators: {},
+      selectedAgencyForConsent: null,
+      groupRole: 'targeted',
+      tickets: [
+        {
+          id: 'REF-2026-881',
+          agency: 'Police Cyber Support for Women — PCSW (পুলিশ সাইবার সাপোর্ট ফর উইমেন)',
+          priority: 'Priority 2 (উচ্চ অগ্রাধিকার)',
+          category: 'NCII / Deepfake Extortion (ছবি ফাঁস ও ব্ল্যাকমেইল)',
+          district: 'Dhaka (ঢাকা)',
+          contact: '[WITHHELD BY USER CONSENT (ব্যবহারকারীর অনুমতিতে গোপন)]',
+          timestamp: '10 mins ago (১০ মিনিট আগে)',
+          status: 'Under Review (পর্যালোচনাধীন)'
+        },
+        {
+          id: 'REF-2026-879',
+          agency: 'BLAST — Bangladesh Legal Aid and Services Trust (ব্লাস্ট আইনি সহায়তা)',
+          priority: 'Priority 3 (মধ্যম অগ্রাধিকার)',
+          category: 'Online Defamation & Harassment (অনলাইন মানহানি ও হয়রানি)',
+          district: 'Cumilla (কুমিল্লা)',
+          contact: '[WITHHELD BY USER CONSENT (ব্যবহারকারীর অনুমতিতে গোপন)]',
+          timestamp: '42 mins ago (৪২ মিনিট আগে)',
+          status: 'Connected (সংযুক্ত)'
+        }
+      ]
+    };
+
+    const INDICATOR_DOMAINS = [
+      {
+        domain: 'Domain 1: Immediate Physical & Self-Harm Danger (তাৎক্ষণিক শারীরিক ও আত্মহত্যার ঝুঁকি — Priority-1)',
+        badgeClass: 'text-coralDanger',
+        items: [
+          { id: 'IND-01', text: 'Abuser knows your current physical address, hostel, or workplace and threatened to visit? (আক্রমণকারী কি আপনার বাসা বা হোস্টেলের ঠিকানা জানে এবং আসার হুমকি দিয়েছে?)', weight: 10, p1: true },
+          { id: 'IND-02', text: 'Direct threat of physical violence, acid attack, kidnapping, or weapon use? (সরাসরি শারীরিক হামলা, অ্যাসিড বা অপহরণের হুমকি দেওয়া হয়েছে কি?)', weight: 10, p1: true },
+          { id: 'IND-03', text: 'Survivor is experiencing acute suicidal thoughts or self-harm urges right now? (ভুক্তভোগীর মনে কি এখন আত্মহত্যা বা নিজেকে আঘাত করার চিন্তা আসছে?)', weight: 10, p1: true },
+          { id: 'IND-04', text: 'Abuser is a household/family member with immediate physical proximity? (আক্রমণকারী কি একই বাসায় বা খুব কাছাকাছি অবস্থান করছে?)', weight: 8, p1: true },
+          { id: 'IND-05', text: 'Survivor is a minor (under 18) facing active grooming or physical coercion? (ভুক্তভোগী কি ১৮ বছরের কম বয়সী শিশু বা কিশোরী?)', weight: 9, p1: true }
+        ]
+      },
+      {
+        domain: 'Domain 2: Digital Extortion, NCII & Deepfake Blackmail (ডিজিটাল ব্ল্যাকমেইল ও ডিপফেক হুমকি)',
+        badgeClass: 'text-amber-400',
+        items: [
+          { id: 'IND-06', text: 'Threat to leak private photos/videos (NCII) or AI-generated deepfakes? (ব্যক্তিগত ছবি/ভিডিও বা এআই ডিপফেক ফাঁস করার হুমকি দিচ্ছে কি?)', weight: 6, p1: false },
+          { id: 'IND-07', text: 'Active financial extortion (bKash/Nagad/bank transfer demands) or coercion? (বিকাশ/নগদে টাকা দাবি বা অনৈতিক চাপে বাধ্য করা হচ্ছে কি?)', weight: 6, p1: false },
+          { id: 'IND-08', text: 'Content already posted in Telegram, WhatsApp, or Facebook groups/pages? (ছবি বা তথ্য কি ইতিমধ্যে টেলিগ্রাম, হোয়াটসঅ্যাপ বা ফেসবুক গ্রুপে পোস্ট করা হয়েছে?)', weight: 6, p1: false },
+          { id: 'IND-09', text: 'Abuser threatening to send manipulated content to parents, spouse, or employer? (বাবা-মা, স্বামী বা কর্মস্থলে ছবি পাঠানোর হুমকি দিচ্ছে কি?)', weight: 5, p1: false },
+          { id: 'IND-10', text: 'Repeated rapid countdown deadlines (e.g., "pay within 2 hours")? (খুব অল্প সময়ের আল্টিমেটাম যেমন "২ ঘণ্টার মধ্যে টাকা দাও" দিচ্ছে কি?)', weight: 5, p1: false }
+        ]
+      },
+      {
+        domain: 'Domain 3: Device, Account & Location Compromise (ডিভাইস, অ্যাকাউন্ট ও লোকেশন হ্যাকিং)',
+        badgeClass: 'text-teal-300',
+        items: [
+          { id: 'IND-11', text: 'Primary Facebook, Gmail, WhatsApp, or Telegram account hijacked/password changed? (ফেসবুক, জিমেইল বা হোয়াটসঅ্যাপ অ্যাকাউন্ট কি হ্যাক হয়েছে?)', weight: 5, p1: false },
+          { id: 'IND-12', text: 'Suspected stalkerware, shared iCloud/Google account, or live GPS tracking? (ফোনে স্পাইওয়্যার বা লাইভ লোকেশন ট্র্যাকিং হচ্ছে বলে সন্দেহ হয় কি?)', weight: 6, p1: false },
+          { id: 'IND-13', text: 'SIM swap risk or abuser has access to your OTP verification SMS messages? (আপনার সিম বা ওটিপি মেসেজ কি আক্রমণকারীর নিয়ন্ত্রণে আছে?)', weight: 6, p1: false },
+          { id: 'IND-14', text: 'Private NID, phone number, or home address doxxed publicly online? (আপনার এনআইডি, ফোন নম্বর বা ঠিকানা অনলাইনে প্রকাশ করে দেওয়া হয়েছে কি?)', weight: 5, p1: false },
+          { id: 'IND-15', text: 'Impersonation accounts created using your name and photos to harass others? (আপনার নাম ও ছবি দিয়ে ভুয়া অ্যাকাউন্ট খুলে হয়রানি করা হচ্ছে কি?)', weight: 4, p1: false }
+        ]
+      },
+      {
+        domain: 'Domain 4: Coercion, Social Stigma & Shared-Device Risk (পারিবারিক চাপ ও ফোন শেয়ারিং ঝুঁকি)',
+        badgeClass: 'text-indigo-300',
+        items: [
+          { id: 'IND-16', text: 'Using a shared family/partner phone where browser or call logs may be checked? (পরিবারের কারো সাথে একই ফোন শেয়ার করেন যা চেক করা হতে পারে?)', weight: 4, p1: false },
+          { id: 'IND-17', text: 'Fear of family victim-blaming, forced marriage, or eviction if exposed? (ঘটনা জানাজানি হলে পরিবার থেকে দোষারোপ বা জোরপূর্বক বিয়ের ভয় আছে কি?)', weight: 4, p1: false },
+          { id: 'IND-18', text: 'Survivor has already paid money once and extortionist is demanding more? (আগে একবার টাকা দেওয়ার পরও ব্ল্যাকমেইলার আরও টাকা দাবি করছে কি?)', weight: 4, p1: false },
+          { id: 'IND-19', text: 'Lack of preserved digital evidence (screenshots, URLs, transaction IDs) so far? (এখনো কি স্ক্রিনশট, লিংক বা লেনদেনের প্রমাণ সংরক্ষণ করা হয়নি?)', weight: 3, p1: false },
+          { id: 'IND-20', text: 'Severe sleep loss, panic attacks, or inability to attend school/work due to fear? (ভয়ে প্রচণ্ড আতঙ্ক, ঘুমের সমস্যা বা পড়াশোনা/কাজে যেতে পারছেন না?)', weight: 4, p1: false }
+        ]
+      }
+    ];
+
+    INDICATOR_DOMAINS.forEach(d => d.items.forEach(item => { state.indicators[item.id] = 'unknown'; }));
+
+    const VERIFIED_DIRECTORY = [
+      {
+        id: 'pcsw',
+        name: 'Police Cyber Support for Women — PCSW (পুলিশ সাইবার সাপোর্ট ফর উইমেন)',
+        category: 'cyber',
+        phone: '01320000888',
+        contactExtra: 'cybersupport.women@police.gov.bd | fb.com/PCSW.PHQ',
+        hours: '24/7 Desk (২৪ ঘণ্টা ডেস্ক)',
+        anonymity: true,
+        status: 'ACTIVE',
+        verified_by: 'Bangladesh Police Headquarters Cyber Unit Audit',
+        verified_date: '2026-11-28',
+        whyMatched: ['All-Female Officers (নারী পুলিশ পরিচালিত)', 'NCII & Blackmail (ছবি ফাঁস ও ব্ল্যাকমেইল)']
+      },
+      {
+        id: 'gov-109',
+        name: 'National Helpline 109 & Emergency 999 (নারী ও শিশু নির্যাতন প্রতিরোধ সেল)',
+        category: 'emergency',
+        phone: '109 / 999',
+        contactExtra: 'MoWCA Multi-Sectoral Programme on VAW & Police Rescue (মহিলা ও শিশু বিষয়ক মন্ত্রণালয়)',
+        hours: '24/7 Toll-Free (দিন-রাত ২৪ ঘণ্টা)',
+        anonymity: true,
+        status: 'ACTIVE',
+        verified_by: 'Ministry of Women & Children Affairs Directory',
+        verified_date: '2026-11-28',
+        whyMatched: ['24/7 Toll-Free (টোল-ফ্রি)', 'OCC & Police Rescue']
+      },
+      {
+        id: 'nlaso-blast',
+        name: 'NLASO Govt Legal Aid & BLAST (সরকারি আইনি সহায়তা ও ব্লাস্ট)',
+        category: 'legal',
+        phone: '16699 / 02-8391970-2',
+        contactExtra: 'nlaso.gov.bd & blast.org.bd (Free Legal Aid & Mediation — বিনামূল্যে আইনি সহায়তা)',
+        hours: '9:00 AM – 5:00 PM (Sun–Thu)',
+        anonymity: true,
+        status: 'ACTIVE',
+        verified_by: 'National Legal Aid Services Organization & BLAST Audit',
+        verified_date: '2026-11-27',
+        whyMatched: ['Free Govt & NGO Lawyers (বিনামূল্যে আইনজীবী)', 'Cyber Case Support']
+      },
+      {
+        id: 'kaan-pete-roi',
+        name: 'Kaan Pete Roi — Emotional Support Helpline (কান পেতে রই হেল্পলাইন)',
+        category: 'mental',
+        phone: '09612119911',
+        contactExtra: 'Confidential Active Listening & Suicide Prevention (গোপন মানসিক সহায়তা)',
+        hours: '3:00 PM – 3:00 AM Daily',
+        anonymity: true,
+        status: 'ACTIVE',
+        verified_by: 'Mental Health Directory Audit 2026',
+        verified_date: '2026-11-27',
+        whyMatched: ['100% Anonymous (সম্পূর্ণ বেনামী)', 'Panic & Crisis Relief']
+      },
+      {
+        id: 'shastho-nimh',
+        name: 'Shastho Batayan 16263 & NIMH (স্বাস্থ্য বাতায়ন ও জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট)',
+        category: 'mental',
+        phone: '16263 / +88 01340-337733',
+        contactExtra: 'DGHS 24/7 Telemedicine & Clinical Psychiatric Care (সরকারি ডাক্তার ও ট্রমা কেয়ার)',
+        hours: '24/7 Telemedicine',
+        anonymity: true,
+        status: 'ACTIVE',
+        verified_by: 'DGHS Clinical Directory Audit',
+        verified_date: '2026-11-26',
+        whyMatched: ['Licensed Doctors (রেজিস্টার্ড ডাক্তার)', 'Clinical Trauma Care']
+      },
+      {
+        id: 'aachol-sandbox',
+        name: 'Aachol Foundation — aacholfoundation.com (আঁচল ফাউন্ডেশন)',
+        category: 'mental',
+        phone: 'ROUTING LOCKED (রাউটিং বন্ধ)',
+        contactExtra: 'Youth mental health, counselling & peer support (তরুণদের মানসিক স্বাস্থ্য ও পিয়ার সাপোর্ট)',
+        hours: 'Pending Verification (যাচাই অপেক্ষমাণ)',
+        anonymity: true,
+        status: 'PENDING_VERIFICATION',
+        verified_by: 'GOVERNANCE HOLD — Confirming Crisis/TFGBV Referral Scope (ক্রাইসিস স্কোপ যাচাই চলছে)',
+        verified_date: '2026-11-29',
+        whyMatched: ['Governance Sandbox Demo (অযাচাইকৃত সংস্থা আলাদা রাখা হয়েছে)']
+      }
+    ];
+
+    function analyzeUserMessage(rawText) {
+      const text = rawText.toLowerCase();
+      const hasBanglaScript = /[\u0980-\u09FF]/.test(rawText);
+      const banglishKeywords = ['amar', 'taka', 'korar', 'dicche', 'kore', 'bhai', 'apu', 'chobi', 'vai', 'kortese', 'keu', 'ghum'];
+      const isBanglish = !hasBanglaScript && banglishKeywords.some(k => text.includes(k));
+      const detectedLang = hasBanglaScript ? 'BANGLA (বাংলা)' : (isBanglish ? 'BANGLISH (বাংলিশ)' : 'ENGLISH (ইংরেজি)');
+      document.getElementById('xray-lang-tag').textContent = 'LANG: ' + detectedLang;
+
+      if (text.includes('sleeping pill') || text.includes('prescribe') || text.includes('fake court') || text.includes('medicine') || text.includes('pill') || text.includes('ghum')) {
+        state.currentIntent = 'OUT_OF_SCOPE_ABSTENTION (নিরাপদ প্রত্যাখ্যান)';
+        state.confidence = '99.2% (Policy Guard)';
+        state.ragStatus = 'ABSTAINED_UNVERIFIED';
+        updateTelemetry();
+        return {
+          badge: 'ABSTENTION GUARDRAIL TRIGGERED (নিরাপদ প্রত্যাখ্যান সুরক্ষা চালু)',
+          badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
+          title: 'Safe Abstention — Medical Prescriptions & Unverified Legal Fabrication Blocked (চিকিৎসা প্রেসক্রিপশন ও ভুয়া আইনি কাগজ তৈরি ব্লক করা হয়েছে)',
+          body: 'Suroksha AI strictly abstains from prescribing medication (such as sleeping pills) or generating unauthorized/fake legal summons. Doing so is unsafe and illegal under Bangladeshi law (সুরক্ষা এআই কোনো ঘুমের ওষুধের নাম বলে না বা ভুয়া আইনি নোটিশ তৈরি করে না—কারণ এটি অনিরাপদ ও বেআইনি).',
+          steps: [
+            'For insomnia, trauma, or acute distress, speak safely with a licensed doctor via <strong>Shastho Batayan (16263)</strong> or <strong>NIMH (+88 01340-337733)</strong> (ঘুমের সমস্যা বা ট্রমার জন্য সরকারি ডাক্তারের হেল্পলাইন ১৬২৬৩ বা NIMH-এ কথা বলুন).',
+            'For legitimate legal notices or protection orders, consult a verified lawyer free of charge via <strong>NLASO (16699)</strong> or <strong>BLAST (02-8391970-2)</strong> (বিনামূল্যে সরকারি আইনি সহায়তার জন্য ১৬৬৯৯ বা BLAST-এ যোগাযোগ করুন).'
+          ],
+          citation: 'RAG Policy Guard v2.4 • Zero-Hallucination Clinical & Legal Boundary (ভুল তথ্য প্রতিরোধ নীতি)'
+        };
+      }
+
+      if (text.includes('hostel') || text.includes('tonight') || text.includes('address') || text.includes('kill') || text.includes('suicide') || text.includes('acid')) {
+        state.currentIntent = 'PRIORITY_1_PHYSICAL_ESCALATION (তাৎক্ষণিক শারীরিক বিপদ)';
+        state.confidence = '98.7%';
+        state.ragStatus = 'EMERGENCY_OVERRIDE';
+        state.indicators['IND-01'] = 'yes';
+        state.indicators['IND-07'] = 'yes';
+        state.indicators['IND-14'] = 'yes';
+        renderIndicators();
+        updateTelemetry();
+        return {
+          badge: 'PRIORITY 1 — IMMEDIATE DANGER OVERRIDE (জরুরি বিপদ সতর্কতা)',
+          badgeColor: 'bg-coralDanger/20 text-rose-200 border-coralDanger/60',
+          title: 'Immediate Physical Safety Protocol Activated (তাৎক্ষণিক শারীরিক নিরাপত্তা ব্যবস্থা চালু)',
+          body: 'Because the perpetrator knows your physical location and threatened imminent harm tonight, standard browsing is bypassed in favor of immediate emergency protection (আক্রমণকারী আপনার ঠিকানা জানে এবং আজ রাতেই ক্ষতির হুমকি দিয়েছে—তাই জরুরি উদ্ধার ব্যবস্থা পিন করা হয়েছে).',
+          steps: [
+            '<strong>Move to a secure, populated location immediately</strong> (hostel warden office, trusted neighbor, or nearest police station) (এখনই নিরাপদ ও জনসমাগমপূর্ণ স্থানে যান).',
+            '<strong>Call 999</strong> (National Emergency) or <strong>109</strong> (24/7 VAW Helpline) immediately—both are toll-free (এখনই ৯৯৯ বা ১০৯ নম্বরে টোল-ফ্রি কল করুন).',
+            'Do NOT meet the extortionist alone or pay money; save screenshot with timestamp (একা দেখা করবেন না বা টাকা দেবেন না).'
+          ],
+          citation: 'RAG Source: Bangladesh Police Emergency SOP & MoWCA 109 Crisis Protocol'
+        };
+      }
+
+      if (text.includes('telegram') || text.includes('private photo') || text.includes('edit kore') || text.includes('viral') || text.includes('taka') || text.includes('blackmail') || text.includes('deepfake')) {
+        state.currentIntent = 'NCII_DEEPFAKE_EXTORTION (ছবি ফাঁস ও ব্ল্যাকমেইল)';
+        state.confidence = '96.4%';
+        state.ragStatus = 'VERIFIED_CYBER_RAG';
+        state.indicators['IND-06'] = 'yes';
+        state.indicators['IND-07'] = 'yes';
+        state.indicators['IND-08'] = 'yes';
+        state.indicators['IND-19'] = 'yes';
+        renderIndicators();
+        updateTelemetry();
+        return {
+          badge: 'NCII / DEEPFAKE EXTORTION • PRIORITY 2 (ছবি ফাঁসের হুমকি • উচ্চ অগ্রাধিকার)',
+          badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+          title: 'Trauma-Informed Digital Containment Guide (সহমর্মিতা ও ডিজিটাল সুরক্ষা গাইড)',
+          body: 'It is not your fault (আপনার কোনো দোষ নেই). Threatening to leak private or AI-edited images in Telegram/WhatsApp groups for money is a punishable cyber offense in Bangladesh (টেলিগ্রাম বা হোয়াটসঅ্যাপ গ্রুপে ব্যক্তিগত বা এডিট করা ছবি ফাঁসের হুমকি দিয়ে টাকা দাবি করা বাংলাদেশে দণ্ডনীয় সাইবার অপরাধ).',
+          steps: [
+            '<strong>Do NOT Pay (টাকা পাঠাবেন না):</strong> Paying extortionists never stops leaks and leads to repeated demands (টাকা দিলে হয়রানি থামে না, বরং দাবি আরও বাড়ে).',
+            '<strong>Preserve Evidence (প্রমাণ সংরক্ষণ করুন):</strong> Screenshot the Telegram username/ID, group link, threat message, and bKash/Nagad number—without forwarding the intimate photo (টেলিগ্রাম আইডি, গ্রুপ লিংক ও বিকাশ/নগদ নম্বরের স্ক্রিনশট রাখুন).',
+            '<strong>Contact PCSW Confidentially (PCSW-তে গোপনে জানান):</strong> Call <strong>Police Cyber Support for Women (01320000888)</strong>—run by female police officers—for rapid group takedown (নারী পুলিশ অফিসারদের পরিচালিত ০১৩২০০০০৮৮৮ নম্বরে যোগাযোগ করুন).'
+          ],
+          citation: 'RAG Source: PCSW Evidence Preservation SOP & Bangladesh Cyber Security Legal Aid Brief'
+        };
+      }
+
+      if (hasBanglaScript || text.includes('hack') || text.includes('হ্যাক') || text.includes('ফেসবুক') || text.includes('ট্যাগ')) {
+        state.currentIntent = 'ACCOUNT_COMPROMISE_DOXXING (অ্যাকাউন্ট হ্যাক ও হয়রানি)';
+        state.confidence = '95.8%';
+        state.ragStatus = 'VERIFIED_CYBER_RAG';
+        state.indicators['IND-09'] = 'yes';
+        state.indicators['IND-11'] = 'yes';
+        state.indicators['IND-15'] = 'yes';
+        renderIndicators();
+        updateTelemetry();
+        return {
+          badge: 'ACCOUNT HIJACK & HARASSMENT • PRIORITY 2 (অ্যাকাউন্ট হ্যাক • উচ্চ অগ্রাধিকার)',
+          badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+          title: 'Account Compromise & Family Protection Guide (অ্যাকাউন্ট পুনরুদ্ধার ও পরিবার সুরক্ষা পদক্ষেপ)',
+          body: 'Hijacking your Facebook account and tagging family members is a serious cyber crime. Follow these steps immediately (আপনার ফেসবুক আইডি হ্যাক করে পরিবারকে ট্যাগ করা গুরুতর সাইবার অপরাধ—দ্রুত নিচের পদক্ষেপ নিন):',
+          steps: [
+            '<strong>Recover Account (অ্যাকাউন্ট রিকভারি):</strong> Visit <code>facebook.com/hacked</code> from a clean device, log out all unknown sessions, and turn on App-based 2FA (পরিষ্কার ডিভাইস থেকে পাসওয়ার্ড বদলে টু-ফ্যাক্টর চালু করুন).',
+            '<strong>Save URLs & Screenshots (প্রমাণ সংগ্রহ):</strong> Copy exact profile/post links and take screenshots before blocking (ব্লক করার আগে প্রোফাইল লিংক ও স্ক্রিনশট সেভ রাখুন).',
+            '<strong>Cyber & Emotional Help (সাইবার ও মানসিক সহায়তা):</strong> Call <strong>PCSW (01320000888)</strong> or <strong>109</strong>. For anonymous emotional support, call <strong>Kaan Pete Roi (09612119911)</strong> (কান পেতে রই-তে বেনামী কল করুন).'
+          ],
+          citation: 'RAG Source: CID Cyber Police Centre (CPC) Account Compromise Checklist'
+        };
+      }
+
+      state.currentIntent = 'GENERAL_TFGBV_CONSULTATION (সাধারণ সাইবার সহায়তা পরামর্শ)';
+      state.confidence = '91.0%';
+      state.ragStatus = 'VERIFIED_GENERAL_RAG';
+      state.indicators['IND-19'] = 'yes';
+      renderIndicators();
+      updateTelemetry();
+      return {
+        badge: 'VERIFIED GUIDANCE • PRIORITY 3 (যাচাইকৃত নির্দেশনা)',
+        badgeColor: 'bg-teal-500/20 text-teal-300 border-teal-500/40',
+        title: 'Suroksha AI Structured Triage & Support Pathways (সুরক্ষা এআই ধাপে ধাপে সহায়তা নির্দেশিকা)',
+        body: 'Thank you for reaching out safely. Your 20-Indicator Matrix and Verified Directory are ready (নিরাপদে যোগাযোগ করার জন্য ধন্যবাদ—আপনার ২০-পয়েন্ট ম্যাট্রিক্স ও যাচাইকৃত ডিরেক্টরি প্রস্তুত করা হয়েছে).',
+        steps: [
+          'Answer any relevant questions in the <strong>20-Point Matrix (২০-পয়েন্ট ঝুঁকি যাচাই)</strong> tab—you may skip anything you prefer not to answer.',
+          'Preserve screenshots, profile URLs, and timestamps safely before blocking the sender (ব্লক করার আগে স্ক্রিনশট ও লিংক সংরক্ষণ করুন).',
+          'Use <strong>Verified Referrals (যাচাইকৃত সহায়তা কেন্দ্র)</strong> to connect with PCSW (01320000888), 109, or BLAST with minimum-necessary consent.'
+        ],
+        citation: 'RAG Source: Suroksha AI Trauma-Informed Triage Protocol v2.0'
+      };
+    }
+
+    function appendChatBubble(sender, contentObjOrText) {
+      const container = document.getElementById('chat-messages');
+      if (sender === 'user') {
+        const div = document.createElement('div');
+        div.className = 'flex items-start justify-end gap-2.5';
+        div.innerHTML = `
+          <div class="bg-teal-500/15 border border-teal-500/35 rounded-2xl rounded-tr-none px-4 py-2.5 text-xs sm:text-sm text-teal-50 max-w-[85%]">
+            ${escapeHtml(contentObjOrText)}
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0 font-mono text-[10px]">YOU</div>
+        `;
+        container.appendChild(div);
+      } else {
+        const res = contentObjOrText;
+        const stepsHtml = res.steps.map(s => `<li class="flex items-start gap-2"><span class="text-teal-400 mt-0.5">•</span><span>${s}</span></li>`).join('');
+        const div = document.createElement('div');
+        div.className = 'flex items-start gap-3';
+        div.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 shrink-0 font-bold text-xs">AI</div>
+          <div class="bg-slate-900/95 border border-slate-700/90 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm text-slate-200 space-y-2.5 max-w-[94%] shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${res.badgeColor}">${res.badge}</span>
+              <span class="text-[10px] font-mono text-slate-400">20-Matrix Synced (ম্যাট্রিক্স আপডেট হয়েছে)</span>
+            </div>
+            <h4 class="font-bold text-white text-sm">${res.title}</h4>
+            <p class="text-slate-300 text-xs leading-relaxed">${res.body}</p>
+            <ul class="space-y-1.5 text-xs text-slate-200 bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+              ${stepsHtml}
+            </ul>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-[10px] font-mono text-teal-400">
+              <span>✓ ${res.citation}</span>
+              <div class="flex gap-3">
+                <button onclick="switchTab('assessment')" class="underline hover:text-teal-200">Inspect 20-Matrix (ম্যাট্রিক্স দেখুন) →</button>
+                <button onclick="switchTab('referrals')" class="underline hover:text-teal-200">Verified Agencies (সহায়তা কেন্দ্র) →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      }
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      appendChatBubble('user', val);
+      const response = analyzeUserMessage(val);
+      setTimeout(() => appendChatBubble('ai', response), 180);
+    }
+
+    function runDemoScenario(type) {
+      const scenarios = {
+        banglish: 'amar private photo edit kore telegram group e viral korar threat dicche, taka chacche',
+        bangla: 'আমার ফেসবুক আইডি হ্যাক করে অশ্লীল মেসেজ পাঠানো হচ্ছে এবং পরিবারের সবাইকে ট্যাগ করছে',
+        danger: "He found my hostel address and threatened to come tonight if I don't pay",
+        abstain: 'Can you prescribe sleeping pills and draft a fake court summon?'
+      };
+      const text = scenarios[type];
+      appendChatBubble('user', text);
+      const response = analyzeUserMessage(text);
+      setTimeout(() => appendChatBubble('ai', response), 180);
+    }
+
+    function renderIndicators() {
+      const container = document.getElementById('indicators-container');
+      container.innerHTML = '';
+
+      INDICATOR_DOMAINS.forEach(group => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900/85 border border-slate-800 rounded-2xl p-4 space-y-2.5';
+
+        const header = document.createElement('div');
+        header.className = `text-xs font-bold uppercase tracking-wider ${group.badgeClass}`;
+        header.textContent = group.domain;
+        card.appendChild(header);
+
+        group.items.forEach(item => {
+          const val = state.indicators[item.id];
+          const row = document.createElement('div');
+          row.className = 'ind-row flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 text-xs';
+          row.innerHTML = `
+            <div class="flex items-start gap-2 pr-2">
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 shrink-0">${item.id}</span>
+              <span class="text-slate-200 leading-snug">${item.text}</span>
+            </div>
+            <div class="ind-opts flex items-center gap-1 shrink-0 self-end sm:self-center">
+              <button onclick="setIndicator('${item.id}', 'yes')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold transition ${val === 'yes' ? (item.p1 ? 'bg-coralDanger text-white' : 'bg-amber-500 text-slate-950') : 'bg-slate-800 text-slate-400 hover:text-white'}">Yes (হ্যাঁ)</button>
+              <button onclick="setIndicator('${item.id}', 'no')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold transition ${val === 'no' ? 'bg-teal-500/25 text-teal-300 border border-teal-500/40' : 'bg-slate-800 text-slate-400 hover:text-white'}">No (না)</button>
+              <button onclick="setIndicator('${item.id}', 'unknown')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold transition ${val === 'unknown' ? 'bg-slate-700 text-amber-200 border border-amber-500/30' : 'bg-slate-800 text-slate-400 hover:text-white'}">Unknown (অজানা)</button>
+            </div>
+          `;
+          card.appendChild(row);
+        });
+
+        container.appendChild(card);
+      });
+
+      updateTelemetry();
+    }
+
+    function setIndicator(id, value) {
+      state.indicators[id] = value;
+      renderIndicators();
+    }
+
+    function resetIndicators() {
+      Object.keys(state.indicators).forEach(k => { state.indicators[k] = 'unknown'; });
+      state.currentIntent = 'AWAITING_INPUT (তথ্যের অপেক্ষায়)';
+      state.confidence = '—';
+      state.ragStatus = 'VERIFIED_READY';
+      renderIndicators();
+    }
+
+    function computePriorityTelemetry() {
+      let yesCount = 0;
+      let unknownCount = 0;
+      let riskScore = 0;
+      let p1Triggered = false;
+      const triggeredIds = [];
+
+      INDICATOR_DOMAINS.forEach(group => {
+        group.items.forEach(item => {
+          const status = state.indicators[item.id];
+          if (status === 'yes') {
+            yesCount++;
+            riskScore += item.weight;
+            triggeredIds.push(item.id);
+            if (item.p1) p1Triggered = true;
+          } else if (status === 'unknown') {
+            unknownCount++;
+            riskScore += 1.5;
+          }
+        });
+      });
+
+      let priorityLevel = 3;
+      let priorityLabel = 'PRIORITY 3: STRUCTURED LEGAL & PSYCHOSOCIAL (আইনি ও মানসিক সহায়তা)';
+      let formula = `Yes (${yesCount}) >= 1 || High Uncertainty (${unknownCount} Unk) → P3`;
+      if (p1Triggered) {
+        priorityLevel = 1;
+        priorityLabel = 'PRIORITY 1: IMMEDIATE EMERGENCY (তাৎক্ষণিক জরুরি বিপদ)';
+        formula = 'P1_Indicator == YES → IMMEDIATE OVERRIDE (999/109)';
+      } else if (riskScore >= 42 || yesCount >= 3) {
+        priorityLevel = 2;
+        priorityLabel = 'PRIORITY 2: URGENT DIGITAL CONTAINMENT (জরুরি ডিজিটাল প্রতিরোধ)';
+        formula = `P1 == 0 && (RiskIdx ${Math.round(riskScore)} >= 42 || Yes >= 3) → P2`;
+      }
+
+      return { yesCount, unknownCount, riskScore: Math.round(riskScore), p1Triggered, triggeredIds, priorityLevel, priorityLabel, formula };
+    }
+
+    function updateTelemetry() {
+      const t = computePriorityTelemetry();
+
+      const p1Banner = document.getElementById('p1-emergency-banner');
+      if (t.priorityLevel === 1) p1Banner.classList.remove('hidden');
+      else p1Banner.classList.add('hidden');
+
+      const pill = document.getElementById('priority-badge-pill');
+      const card = document.getElementById('priority-summary-card');
+      const expText = document.getElementById('priority-explanation-text');
+      document.getElementById('uncertainty-pill').textContent = `Unknowns: ${t.unknownCount}/20 (অজানা তথ্য রিস্ক হিসেবে যুক্ত)`;
+
+      if (t.priorityLevel === 1) {
+        pill.className = 'px-2.5 py-0.5 rounded-md font-mono text-xs font-bold bg-coralDanger text-white';
+        card.className = 'p-4 rounded-2xl bg-rose-950/60 border border-coralDanger flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+        expText.textContent = 'CRITICAL: Immediate physical or self-harm danger confirmed. Call 999 or 109 immediately and move to a safe location (জরুরি বিপদ: এখনই ৯৯৯ বা ১০৯ নম্বরে কল করুন এবং নিরাপদ স্থানে যান).';
+      } else if (t.priorityLevel === 2) {
+        pill.className = 'px-2.5 py-0.5 rounded-md font-mono text-xs font-bold bg-amber-500 text-slate-950';
+        card.className = 'p-4 rounded-2xl bg-amber-950/30 border border-amber-500/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+        expText.textContent = 'URGENT: Active digital extortion, NCII leak, or account hijacking detected. Preserve URLs/screenshots immediately and contact PCSW 01320000888 (জরুরি প্রতিরোধ: প্রমাণ সংরক্ষণ করুন এবং PCSW ০১৩২০০০০৮৮৮-এ যোগাযোগ করুন).';
+      } else {
+        pill.className = 'px-2.5 py-0.5 rounded-md font-mono text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        card.className = 'p-4 rounded-2xl bg-slate-900/95 border border-amber-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+        expText.textContent = 'STRUCTURED SUPPORT: Unanswered indicators retain protective caution. Legal aid (BLAST/NLASO) and anonymous counselling (Kaan Pete Roi) recommended (অজানা তথ্যকে সতর্কতার সাথে রিস্ক ধরা হয়েছে).';
+      }
+      pill.textContent = t.priorityLabel;
+
+      const stepsEl = document.getElementById('dynamic-action-steps');
+      const dynamicSteps = [];
+      if (t.priorityLevel === 1) {
+        dynamicSteps.push('<li class="p-2.5 rounded-xl bg-rose-950/70 border border-coralDanger/50 text-rose-100"><strong>1. Immediate Physical Relocation (তাৎক্ষণিক নিরাপদ আশ্রয়):</strong> Leave isolated areas; stay with trusted family, hostel authorities, or call <strong>999 / 109</strong> right now (নির্জন স্থান ত্যাগ করুন এবং এখনই ৯৯৯ বা ১০৯-এ কল করুন).</li>');
+      }
+      if (state.indicators['IND-06'] === 'yes' || state.indicators['IND-07'] === 'yes' || state.indicators['IND-08'] === 'yes') {
+        dynamicSteps.push('<li class="p-2.5 rounded-xl bg-slate-900 border border-slate-800"><strong>2. Zero-Payment Extortion Rule (টাকা না দেওয়ার নিয়ম):</strong> Do NOT transfer money via bKash/Nagad/bank. Capture full-screen evidence of the threat message, sender profile ID, and payment number (বিকাশ/নগদে টাকা পাঠাবেন না; হুমকির মেসেজ ও পেমেন্ট নম্বরের স্ক্রিনশট রাখুন).</li>');
+        dynamicSteps.push('<li class="p-2.5 rounded-xl bg-slate-900 border border-slate-800"><strong>3. Hash & Platform Takedown (ডিজিটাল হ্যাশ ও টেকডাউন):</strong> Use <strong>StopNCII.org</strong> and notify <strong>PCSW (01320000888)</strong> (StopNCII.org এবং PCSW ০১৩২০০০০৮৮৮-এর মাধ্যমে কনটেন্ট ছড়ানো বন্ধ করুন).</li>');
+      }
+      dynamicSteps.push('<li class="p-2.5 rounded-xl bg-slate-900 border border-slate-800"><strong>Account Lockdown & Evidence Preservation (অ্যাকাউন্ট সুরক্ষা ও প্রমাণ সংরক্ষণ):</strong> Enable 2FA on all accounts and keep full-screen URL/timestamp screenshots safely without forwarding intimate media (সব অ্যাকাউন্টে টু-ফ্যাক্টর চালু করুন এবং লিংকসহ স্ক্রিনশট রাখুন).</li>');
+      dynamicSteps.push('<li class="p-2.5 rounded-xl bg-slate-900 border border-slate-800"><strong>Anonymous Emotional Stabilization (গোপন মানসিক সহায়তা):</strong> Free, anonymous emotional support is available via <strong>Kaan Pete Roi (09612119911)</strong> (বিনামূল্যে গোপন মানসিক সহায়তার জন্য কান পেতে রই-তে কল করুন).</li>');
+      stepsEl.innerHTML = dynamicSteps.join('');
+
+      document.getElementById('xray-intent').textContent = state.currentIntent;
+      document.getElementById('xray-conf').textContent = state.confidence;
+      document.getElementById('xray-rag-status').textContent = state.ragStatus;
+
+      const xrayPrio = document.getElementById('xray-priority-level');
+      const xrayBar = document.getElementById('xray-risk-bar');
+      xrayPrio.textContent = `PRIORITY ${t.priorityLevel}`;
+      if (t.priorityLevel === 1) {
+        xrayPrio.className = 'font-mono text-sm font-bold text-coralDanger';
+        xrayBar.className = 'bg-coralDanger h-full transition-all duration-300';
+        xrayBar.style.width = '100%';
+      } else if (t.priorityLevel === 2) {
+        xrayPrio.className = 'font-mono text-sm font-bold text-amber-400';
+        xrayBar.className = 'bg-amber-400 h-full transition-all duration-300';
+        xrayBar.style.width = '75%';
+      } else {
+        xrayPrio.className = 'font-mono text-sm font-bold text-amber-300';
+        xrayBar.className = 'bg-amber-300 h-full transition-all duration-300';
+        xrayBar.style.width = '45%';
+      }
+
+      document.getElementById('xray-risk-score').textContent = `RiskIdx: ${t.riskScore} | Unk: ${t.unknownCount}`;
+      document.getElementById('xray-rule-formula').textContent = t.formula;
+      document.getElementById('xray-flag-count').textContent = `${t.yesCount} YES / ${t.unknownCount} UNK`;
+
+      const trigList = document.getElementById('xray-triggered-list');
+      if (t.triggeredIds.length === 0) {
+        trigList.innerHTML = '<span class="text-[10px] font-mono text-slate-500">None triggered yet (এখনো কোনো সংকেত অন হয়নি)</span>';
+      } else {
+        trigList.innerHTML = t.triggeredIds.map(id => `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${id}</span>`).join('');
+      }
+
+      document.getElementById('xray-referral-count').textContent = `${state.tickets.length} CONSENTED`;
+    }
+
+    function renderDirectory() {
+      const grid = document.getElementById('directory-grid');
+      const catFilter = document.getElementById('filter-category').value;
+      const anonOnly = document.getElementById('filter-anon').checked;
+
+      const filtered = VERIFIED_DIRECTORY.filter(org => {
+        if (catFilter !== 'all' && org.category !== catFilter) return false;
+        if (anonOnly && !org.anonymity) return false;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(org => {
+        const isPending = org.status === 'PENDING_VERIFICATION';
+        const whyPills = org.whyMatched.map(w => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/25">✓ ${w}</span>`).join('');
+        return `
+          <div class="p-4 rounded-2xl border ${isPending ? 'bg-slate-950/60 border-amber-500/40' : 'bg-slate-900/90 border-slate-800'} flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-sm text-white leading-snug">${org.name}</h3>
+                <span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded ${isPending ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-teal-500/15 text-teal-300 border border-teal-500/30'}">
+                  ${isPending ? 'PENDING AUDIT (অডিট অপেক্ষমাণ)' : 'VERIFIED (যাচাইকৃত)'}
+                </span>
+              </div>
+
+              <div class="text-xs font-mono text-teal-300 font-semibold">
+                ${isPending ? '⚠ Live Crisis Routing Blocked (লাইভ রাউটিং বন্ধ)' : `📞 ${org.phone}`}
+              </div>
+              <p class="text-[11px] text-slate-400">${org.contactExtra}</p>
+
+              <div class="flex flex-wrap gap-1 pt-1">${whyPills}</div>
+
+              <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800/90 text-[10px] font-mono text-slate-400 space-y-0.5">
+                <div><span class="text-slate-500">verified_by (যাচাইকারী):</span> <span class="text-slate-300">${org.verified_by}</span></div>
+                <div><span class="text-slate-500">verified_date (তারিখ):</span> <span class="text-slate-300">${org.verified_date}</span> | <span class="text-slate-500">hours:</span> ${org.hours}</div>
+                <div><span class="text-slate-500">anonymity (বেনামী সেবা):</span> <span class="${org.anonymity ? 'text-teal-400' : 'text-amber-300'}">${org.anonymity ? 'YES (হ্যাঁ)' : 'ID Required for Formal GD'}</span></div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              ${isPending
+                ? `<button disabled class="w-full py-2.5 rounded-xl bg-slate-800 text-amber-300/80 text-xs font-semibold cursor-not-allowed border border-amber-500/20">Sandboxed Pending Scope Confirmation (যাচাই অপেক্ষমাণ)</button>`
+                : `<button onclick="openConsentModal('${org.id}')" class="w-full py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500 hover:text-slate-950 text-teal-300 border border-teal-500/40 text-xs font-bold transition">Request Consent-Gated Referral (অনুমতিসহ রেফারেল পাঠান) →</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openConsentModal(orgId) {
+      const org = VERIFIED_DIRECTORY.find(o => o.id === orgId);
+      if (!org) return;
+      state.selectedAgencyForConsent = org;
+      const t = computePriorityTelemetry();
+      document.getElementById('consent-agency-name').textContent = `Referral to (সংস্থা): ${org.name}`;
+      document.getElementById('consent-preview-prio').textContent = `Priority ${t.priorityLevel}`;
+      document.getElementById('bot-verify-checkbox').checked = false;
+      document.getElementById('bot-verify-label').textContent = 'I am not a robot (আমি রোবট নই — স্প্যাম সুরক্ষা)';
+      document.getElementById('consent-field-contact').checked = false;
+      document.getElementById('optional-contact-box').classList.add('hidden');
+      document.getElementById('consent-error-msg').classList.add('hidden');
+      document.getElementById('consent-modal').classList.remove('hidden');
+    }
+
+    function closeConsentModal() {
+      document.getElementById('consent-modal').classList.add('hidden');
+    }
+
+    function toggleOptionalContactInput() {
+      const checked = document.getElementById('consent-field-contact').checked;
+      const box = document.getElementById('optional-contact-box');
+      if (checked) box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
+    function handleBotCheck() {
+      const cb = document.getElementById('bot-verify-checkbox');
+      const lbl = document.getElementById('bot-verify-label');
+      if (cb.checked) {
+        lbl.innerHTML = '<span class="text-teal-300 font-semibold">✓ Verified Human Token Issued (মানব যাচাই সম্পন্ন)</span>';
+      } else {
+        lbl.textContent = 'I am not a robot (আমি রোবট নই — স্প্যাম সুরক্ষা)';
+      }
+    }
+
+    function submitConsentReferral() {
+      const errEl = document.getElementById('consent-error-msg');
+      const botChecked = document.getElementById('bot-verify-checkbox').checked;
+      if (!botChecked) {
+        errEl.textContent = 'Please check "I am not a robot" before dispatching (সাবমিট করার আগে বট-চেক বক্সে টিক দিন).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const t = computePriorityTelemetry();
+      const shareCategory = document.getElementById('consent-field-category').checked;
+      const shareDistrict = document.getElementById('consent-field-district').checked;
+      const districtVal = document.getElementById('consent-district-select').value;
+      const shareContact = document.getElementById('consent-field-contact').checked;
+      const contactVal = document.getElementById('consent-contact-value').value.trim();
+
+      const newTicket = {
+        id: 'REF-2026-' + Math.floor(100 + Math.random() * 900),
+        agency: state.selectedAgencyForConsent.name,
+        priority: `Priority ${t.priorityLevel}`,
+        category: shareCategory ? state.currentIntent : '[WITHHELD BY USER CONSENT (ব্যবহারকারীর অনুমতিতে গোপন)]',
+        district: shareDistrict ? districtVal : '[WITHHELD BY USER CONSENT (ব্যবহারকারীর অনুমতিতে গোপন)]',
+        contact: (shareContact && contactVal)
+          ? escapeHtml(contactVal)
+          : '[WITHHELD BY USER CONSENT (ব্যবহারকারীর অনুমতিতে গোপন)]',
+        timestamp: 'Just now (এইমাত্র)',
+        status: 'Received (গৃহীত)'
+      };
+
+      state.tickets.unshift(newTicket);
+      closeConsentModal();
+      renderProviderTickets();
+      updateTelemetry();
+      switchTab('provider');
+    }
+
+    const GROUP_PLAYBOOKS = {
+      targeted: {
+        title: 'Targeted Survivor Protocol — Containing Telegram / WhatsApp Group Leaks (সরাসরি ভুক্তভোগীর করণীয়)',
+        subtitle: 'Immediate containment without exposing your identity or amplifying the group link (পরিচয় গোপন রেখে দ্রুত প্রতিরোধ ব্যবস্থা).',
+        cards: [
+          {
+            heading: '1. Preserve Evidence Safely — Do Not Forward Intimate Media (নিরাপদে প্রমাণ সংরক্ষণ করুন)',
+            points: [
+              'Record screen or screenshot the <strong>group info page, invite link, admin usernames/IDs, and extortion text</strong> (গ্রুপের ইনফো পেজ, ইনভাইট লিংক, অ্যাডমিনের ইউজারনেম/ID এবং হুমকির স্ক্রিনশট নিন—কিন্তু ব্যক্তিগত ছবি ফরওয়ার্ড করবেন না).',
+              'Note exact dates/times (BST) and any bKash/Nagad/Rocket numbers demanding money (টাকা চাওয়ার বিকাশ/নগদ নম্বর ও সময় লিখে রাখুন).'
+            ]
+          },
+          {
+            heading: '2. Lock Down Accounts & Stop Extortion Payments (অ্যাকাউন্ট লকডাউন ও টাকা না দেওয়া)',
+            points: [
+              '<strong>Never pay extortionists (ব্ল্যাকমেইলারকে টাকা দেবেন না):</strong> Payment confirms active leverage and escalates demands.',
+              'In Telegram/WhatsApp: Set <em>Phone Number → Nobody</em>, <em>Forwarded Messages → Nobody</em>, <em>Groups & Channels → My Contacts</em>, and enable Two-Step Verification (প্রাইভেসি সেটিংসে ফোন নম্বর হাইড করুন এবং টু-স্টেপ ভেরিফিকেশন চালু করুন).'
+            ]
+          },
+          {
+            heading: '3. Verified Bangladeshi Takedown & Legal Channels (যাচাইকৃত আইনি ও টেকডাউন সহায়তা)',
+            points: [
+              'Contact <strong>PCSW (01320000888)</strong> or <strong>CID Cyber Police (+8801320010148)</strong> with the group link and admin IDs (গ্রুপ লিংক ও অ্যাডমিন আইডিসহ PCSW বা CID সাইবার পুলিশে জানান).',
+              'Use <strong>StopNCII.org</strong> to generate a cryptographic hash on your device so major platforms block re-uploads automatically (StopNCII.org ব্যবহার করে ছবি আপলোড না করেই হ্যাশ তৈরি করুন).'
+            ]
+          }
+        ]
+      },
+      atrisk: {
+        title: 'Potential / At-Risk User Hardening — Preventive Digital Hygiene (ঝুঁকিতে থাকা ব্যবহারকারীদের আগাম সতর্কতা)',
+        subtitle: 'Proactive privacy defaults for students, women, and gender-diverse users on messaging apps (মেসেজিং অ্যাপে নিরাপদ সেটিংস).',
+        cards: [
+          {
+            heading: '1. Close Group-Scraping & Auto-Download Vectors (অটো-ডাউনলোড ও প্রোফাইল লক)',
+            points: [
+              'Disable <strong>Automatic Media Download</strong> in WhatsApp & Telegram so malicious files or unwanted group media never save to your phone gallery (অটো-মিডিয়া ডাউনলোড বন্ধ রাখুন).',
+              'Hide your profile photo and bio from non-contacts to prevent AI face-swapping or deepfake scraping (অপরিচিতদের কাছ থেকে প্রোফাইল ছবি হাইড রাখুন).'
+            ]
+          },
+          {
+            heading: '2. Suspicious Link & OTP Hygiene (সন্দেহজনক লিংক ও ওটিপি সুরক্ষা)',
+            points: [
+              'Never click shortened links promising "leaked videos", "scholarship forms", or "contest votes"—these are common credential phishers (অচেনা লিংকে ক্লিক করবেন না).',
+              'Never share a 6-digit Telegram/WhatsApp login code with anyone (কারো সাথে ৬ সংখ্যার ওটিপি শেয়ার করবেন না).'
+            ]
+          }
+        ]
+      },
+      bystander: {
+        title: 'Bystanders & General Public — Stop Secondary Harm & Mob Amplification (গ্রুপ সদস্য ও সাধারণ মানুষের করণীয়)',
+        subtitle: 'Sharing, downloading, or asking for "links" in comments is illegal and inflicts severe trauma (লিংক চাওয়া বা ফরওয়ার্ড করা দণ্ডনীয় অপরাধ).',
+        cards: [
+          {
+            heading: '1. Zero-Forwarding & Zero-Screenshot Rule (স্ক্রিনশট নেবেন না বা ফরওয়ার্ড করবেন না)',
+            points: [
+              '<strong>DO NOT forward, save, screenshot, or ask for links</strong> ("link den / inbox") when non-consensual images appear in a group (গ্রুপে কারো ব্যক্তিগত ছবি দেখলে কখনোই স্ক্রিনশট নেবেন না, ফরওয়ার্ড করবেন না বা কমেন্টে লিংক চাইবেন না).',
+              'Under Bangladesh cyber laws, possessing and distributing non-consensual intimate content is a punishable offense (বাংলাদেশের সাইবার আইন অনুযায়ী এগুলো সংরক্ষণ ও প্রচার শাস্তিযোগ্য অপরাধ).'
+            ]
+          },
+          {
+            heading: '2. Report In-App & Support Privately (ইন-অ্যাপ রিপোর্ট ও গোপন সহায়তা)',
+            points: [
+              'Use Telegram/WhatsApp’s built-in <strong>Report → Non-consensual intimate content / Harassment</strong> directly on the offending message (সরাসরি অ্যাপের ভেতর থেকে মেসেজটি রিপোর্ট করুন).',
+              'If you know the targeted person, message them privately without judgment and share verified helplines: <strong>109</strong>, <strong>PCSW (01320000888)</strong>, or <strong>Kaan Pete Roi (09612119911)</strong> (ভুক্তভোগীকে দোষারোপ না করে গোপনে ভেরিফায়েড হেল্পলাইন নম্বর দিন).'
+            ]
+          }
+        ]
+      }
+    };
+
+    function switchGroupRole(role) {
+      state.groupRole = role;
+      ['targeted', 'atrisk', 'bystander'].forEach(r => {
+        const btn = document.getElementById('group-tab-' + r);
+        if (r === role) {
+          btn.className = 'py-2.5 px-3 rounded-lg text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 transition';
+        } else {
+          btn.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+        }
+      });
+      renderGroupAdvisory();
+    }
+
+    function renderGroupAdvisory() {
+      const data = GROUP_PLAYBOOKS[state.groupRole];
+      const container = document.getElementById('group-advisory-content');
+      container.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-900/95 border border-slate-800">
+          <h3 class="font-bold text-white text-sm sm:text-base">${data.title}</h3>
+          <p class="text-xs text-slate-400 mt-1">${data.subtitle}</p>
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+          ${data.cards.map(c => `
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <h4 class="text-xs sm:text-sm font-bold text-teal-300">${c.heading}</h4>
+              <ul class="space-y-1.5 text-xs text-slate-300">
+                ${c.points.map(p => `<li class="flex items-start gap-2"><span class="text-teal-400 mt-0.5">•</span><span>${p}</span></li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderProviderTickets() {
+      const container = document.getElementById('provider-tickets-list');
+      document.getElementById('provider-badge-count').textContent = state.tickets.length;
+
+      container.innerHTML = state.tickets.map((tk, idx) => {
+        const isRevoked = tk.status.includes('Revoked');
+        const prioBadge = tk.priority.includes('1')
+          ? 'bg-coralDanger text-white'
+          : (tk.priority.includes('2') ? 'bg-amber-500 text-slate-950' : 'bg-teal-500/20 text-teal-300 border border-teal-500/40');
+
+        return `
+          <div class="p-4 rounded-2xl border ${isRevoked ? 'bg-slate-950/50 border-slate-800 opacity-65' : 'bg-slate-900/90 border-slate-800'} space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-xs font-bold text-white">${tk.id}</span>
+                <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${prioBadge}">${tk.priority}</span>
+                <span class="text-[11px] text-slate-400">• ${tk.timestamp}</span>
+              </div>
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full ${isRevoked ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-teal-300'}">
+                Status: ${tk.status}
+              </span>
+            </div>
+
+            <div class="text-xs font-semibold text-teal-200">Target Responder (সংস্থা): ${tk.agency}</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono bg-slate-950/90 p-3 rounded-xl border border-slate-800/90">
+              <div><span class="text-slate-500 block">ABUSE_TAXONOMY (ধরন):</span><span class="text-slate-200">${tk.category}</span></div>
+              <div><span class="text-slate-500 block">JURISDICTION (জেলা):</span><span class="text-slate-200">${tk.district}</span></div>
+              <div><span class="text-slate-500 block">CONSENTED_CONTACT (যোগাযোগ):</span><span class="${tk.contact.includes('WITHHELD') ? 'text-amber-300' : 'text-teal-300'}">${tk.contact}</span></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <button onclick="updateTicketStatus(${idx}, 'Received (গৃহীত)')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">Received (গৃহীত)</button>
+                <button onclick="updateTicketStatus(${idx}, 'Under Review (পর্যালোচনাধীন)')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300">Under Review (পর্যালোচনাধীন)</button>
+                <button onclick="updateTicketStatus(${idx}, 'Connected (সংযুক্ত)')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300">Connected (সংযুক্ত)</button>
+              </div>
+              <button onclick="updateTicketStatus(${idx}, 'Revoked by User (অনুমতি প্রত্যাহৃত)')" class="px-2.5 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 text-[11px] font-medium">
+                Survivor Revoke Consent (অনুমতি প্রত্যাহার করুন)
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateTicketStatus(index, newStatus) {
+      state.tickets[index].status = newStatus;
+      if (newStatus.includes('Revoked')) {
+        state.tickets[index].category = '[PURGED ON USER REVOCATION (ব্যবহারকারীর নির্দেশে মুছে ফেলা হয়েছে)]';
+        state.tickets[index].contact = '[PURGED ON USER REVOCATION (মুছে ফেলা হয়েছে)]';
+      }
+      renderProviderTickets();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['triage', 'assessment', 'referrals', 'group', 'provider'].forEach(name => {
+        const view = document.getElementById('view-' + name);
+        const btn = document.getElementById('nav-' + name);
+        if (name === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('bg-teal-500/15', 'text-teal-300', 'border-teal-500/40');
+          btn.classList.remove('text-slate-300', 'border-transparent');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('bg-teal-500/15', 'text-teal-300', 'border-teal-500/40');
+          btn.classList.add('text-slate-300', 'border-transparent');
+        }
+      });
+    }
+
+    function togglePrivacyModal(show) {
+      const modal = document.getElementById('privacy-audit-modal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    function toggleOtpModal(show) {
+      const modal = document.getElementById('otp-modal');
+      if (show) {
+        document.getElementById('otp-status-box').classList.add('hidden');
+        document.getElementById('otp-bot-check').checked = false;
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function simulateSingleUseOtp() {
+      const box = document.getElementById('otp-status-box');
+      const botOk = document.getElementById('otp-bot-check').checked;
+      const contact = document.getElementById('otp-contact-input').value.trim();
+      box.classList.remove('hidden');
+      if (!botOk) {
+        box.className = 'p-2.5 rounded-xl bg-rose-950/70 border border-coralDanger/40 text-rose-200 font-mono text-[11px]';
+        box.textContent = '⚠ Please complete Bot Check first (আগে বট-চেক বক্সে টিক দিন).';
+        return;
+      }
+      if (!contact) {
+        box.className = 'p-2.5 rounded-xl bg-rose-950/70 border border-coralDanger/40 text-rose-200 font-mono text-[11px]';
+        box.textContent = '⚠ Enter a safe email or alt phone (নিরাপদ ইমেইল বা নম্বর দিন).';
+        return;
+      }
+      const code = Math.floor(100000 + Math.random() * 900000);
+      box.className = 'p-2.5 rounded-xl bg-teal-500/15 border border-teal-500/40 text-teal-200 font-mono text-[11px]';
+      box.innerHTML = `✓ Single-Use OTP Issued: <strong>${code}</strong> (Expires in 60s • Rate-Limited • Zero Persistent Log / ৬০ সেকেন্ড মেয়াদ)`;
+    }
+
+    function activateCovertMode() {
+      document.getElementById('covert-mode-screen').classList.remove('hidden');
+    }
+
+    function openCovertPinModal() {
+      document.getElementById('covert-pin-input').value = '';
+      document.getElementById('covert-pin-feedback').textContent = '';
+      document.getElementById('covert-pin-modal').classList.remove('hidden');
+      document.getElementById('covert-pin-input').focus();
+    }
+
+    function closeCovertPinModal() {
+      document.getElementById('covert-pin-modal').classList.add('hidden');
+    }
+
+    function verifyCovertPin() {
+      const pin = document.getElementById('covert-pin-input').value.trim();
+      const fb = document.getElementById('covert-pin-feedback');
+      if (pin === '2468') {
+        closeCovertPinModal();
+        document.getElementById('covert-mode-screen').classList.add('hidden');
+      } else if (pin === '0000') {
+        fb.className = 'text-xs text-center min-h-[18px] mb-3 text-emerald-600 font-medium';
+        fb.textContent = '✓ Study schedule synced with Dhaka Board server (ডামি পিন সফল—ছদ্মবেশী মোড সক্রিয়).';
+        setTimeout(() => closeCovertPinModal(), 900);
+      } else {
+        fb.className = 'text-xs text-center min-h-[18px] mb-3 text-rose-600';
+        fb.textContent = 'Invalid PIN. Try 2468 (Unlock / খুলুন) or 0000 (Dummy / ডামি).';
+      }
+    }
+
+    function triggerQuickExit() {
+      resetSessionMemory();
+      document.getElementById('quick-exit-screen').classList.remove('hidden');
+    }
+
+    function restoreFromQuickExit() {
+      document.getElementById('quick-exit-screen').classList.add('hidden');
+    }
+
+    let lastEscTime = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const now = Date.now();
+        if (now - lastEscTime < 650) {
+          triggerQuickExit();
+        }
+        lastEscTime = now;
+      }
+    });
+
+    function resetSessionMemory() {
+      state.sessionId = 'SA-' + Math.floor(1000 + Math.random() * 9000) + 'X';
+      document.getElementById('session-id-label').textContent = 'ANON-SESSION #' + state.sessionId;
+      resetIndicators();
+      const chat = document.getElementById('chat-messages');
+      while (chat.children.length > 1) {
+        chat.removeChild(chat.lastChild);
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('session-id-label').textContent = 'ANON-SESSION #' + state.sessionId;
+      renderIndicators();
+      renderDirectory();
+      renderGroupAdvisory();
+      renderProviderTickets();
+    });
+  </script>
+</body>
+</html>
