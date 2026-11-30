@@ -52,6 +52,6 @@ HTML, vanilla JavaScript, Tailwind CSS (CDN), and Google Fonts (Inter, JetBrains
 
 ## Full documentation
 
-📄📄 [Read the full project report (PDF)](docs/Suroksha_AI_Hackathon_Report.pdf)
+📄 [Read the full project report (PDF)](docs/Suroksha_AI_Hackathon_Report.pdf)
 
 The report has the complete feature walkthrough, demo screenshots, and the audited helpline matrix.
